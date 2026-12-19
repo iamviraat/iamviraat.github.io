@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="The life story of Viraat Sharma." />
+    <title>Viraat Sharma | My Life Story</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-shape bg-shape-one"></div>
+    <div class="bg-shape bg-shape-two"></div>
+
+    <nav class="topbar" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="Viraat's home">
+        <span class="brand-mark">VS</span>
+        <span>My Life Story</span>
+      </a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#moments">Moments</a>
+        <a href="#timeline">Timeline</a>
+      </div>
+    </nav>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Hello, my name is</p>
+          <h1>Viraat <span>Sharma</span></h1>
+          <p class="hero-intro">
+            This is where my big adventure begins — a colourful collection of my
+            school days, hobbies, milestones and memories.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#moments">Explore my moments</a>
+            <a class="button button-secondary" href="#timeline">View timeline</a>
+          </div>
+        </div>
+
+        <div class="profile-card" aria-label="Viraat Sharma profile">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="profile-avatar" role="img" aria-label="Viraat initials">
+            <span>VS</span>
+          </div>
+          <div class="profile-card-details">
+            <strong>Viraat Sharma</strong>
+            <span>Born 30 September 2015</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="quick-facts" id="about" aria-labelledby="facts-title">
+        <h2 id="facts-title">A little about me</h2>
+        <div class="facts-grid">
+          <article class="fact-card fact-blue">
+            <span class="fact-icon" aria-hidden="true">🎓</span>
+            <div><small>School</small><strong>6th Class</strong></div>
+          </article>
+          <article class="fact-card fact-orange">
+            <span class="fact-icon" aria-hidden="true">🏏</span>
+            <div><small>Favourite sport</small><strong>Cricket</strong></div>
+          </article>
+          <article class="fact-card fact-pink">
+            <span class="fact-icon" aria-hidden="true">💃</span>
+            <div><small>Favourite activity</small><strong>Dancing</strong></div>
+          </article>
+          <article class="fact-card fact-green">
+            <span class="fact-icon" aria-hidden="true">🏫</span>
+            <div><small>Studying at</small><strong>GD Goenka School</strong></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="moments section" id="moments" aria-labelledby="moments-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Picture the adventure</p>
+            <h2 id="moments-title">My moments</h2>
+          </div>
+          <p>Photos and milestones from my growing story.</p>
+        </div>
+
+        <div class="carousel" aria-roledescription="carousel">
+          <div class="carousel-track">
+            <article class="slide slide-cricket is-active" data-caption="Cricket adventures">
+              <div class="slide-art" aria-hidden="true">
+                <span class="ball">●</span>
+                <span class="bat">🏏</span>
+              </div>
+              <div class="slide-copy">
+                <span class="slide-tag">Favourite sport</span>
+                <h3>Cricket adventures</h3>
+                <p>Every match is a new chance to learn, play and cheer.</p>
+              </div>
+            </article>
+            <article class="slide slide-dance" data-caption="Dance moments">
+              <div class="slide-art" aria-hidden="true">
+                <span class="music-note">♫</span>
+                <span class="dancer">🕺</span>
+              </div>
+              <div class="slide-copy">
+                <span class="slide-tag">Favourite hobby</span>
+                <h3>Dance moments</h3>
+                <p>A little music, lots of rhythm and a big smile.</p>
+              </div>
+            </article>
+            <article class="slide slide-school" data-caption="School life">
+              <div class="slide-art" aria-hidden="true">
+                <span class="school-icon">🏫</span>
+                <span class="sparkle">✦</span>
+              </div>
+              <div class="slide-copy">
+                <span class="slide-tag">My school</span>
+                <h3>Learning at GD Goenka</h3>
+                <p>Discovering new subjects and making memories in 6th class.</p>
+              </div>
+            </article>
+          </div>
+
+          <button class="carousel-button prev" type="button" aria-label="Previous slide">←</button>
+          <button class="carousel-button next" type="button" aria-label="Next slide">→</button>
+          <div class="carousel-dots" aria-label="Choose a slide"></div>
+        </div>
+      </section>
+
+      <section class="timeline section" id="timeline" aria-labelledby="timeline-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">My story so far</p>
+            <h2 id="timeline-title">Life timeline</h2>
+          </div>
+        </div>
+        <div class="timeline-list">
+          <article>
+            <time datetime="2015-09-30">30 Sep 2015</time>
+            <div class="timeline-dot"></div>
+            <div><h3>The adventure began!</h3><p>Viraat Sharma was born.</p></div>
+          </article>
+          <article>
+            <time>Growing up</time>
+            <div class="timeline-dot"></div>
+            <div><h3>Learning & discovering</h3><p>New interests, new friends and lots of fun along the way.</p></div>
+          </article>
+          <article>
+            <time>Today</time>
+            <div class="timeline-dot"></div>
+            <div><h3>Class 6 at GD Goenka</h3><p>Making memories while studying, playing cricket and dancing.</p></div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Made for Viraat's life story ✨</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
