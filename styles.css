@@ -140,15 +140,13 @@ h1 span { color: var(--orange); display: block; }
   min-height: 125px;
   margin-bottom: 20px;
 }
-.education-timeline.has-reveal .school-entry {
-  opacity: 0;
-  transform: translateY(22px) scale(.98);
-  transition: opacity .55s ease, transform .55s cubic-bezier(.2,.8,.2,1);
-  transition-delay: var(--reveal-delay, 0ms);
-}
 .education-timeline.has-reveal .school-entry.is-visible {
-  opacity: 1;
-  transform: translateY(0) scale(1);
+  animation: school-reveal .55s cubic-bezier(.2,.8,.2,1) both;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+@keyframes school-reveal {
+  from { opacity: 0; transform: translateY(22px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 .school-entry > time {
   position: absolute;
@@ -259,11 +257,7 @@ footer { text-align: center; padding: 28px; background: var(--ink); color: white
   html { scroll-behavior: auto; }
   .slide, .school-content, .school-content summary::after { transition: none; }
   .school-content[open] ul { animation: none; }
-  .education-timeline.has-reveal .school-entry {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
+  .education-timeline.has-reveal .school-entry.is-visible { animation: none; }
 }
 
 @media (max-width: 850px) {
