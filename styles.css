@@ -128,6 +128,124 @@ h1 span { color: var(--orange); display: block; }
 .carousel-dots button { width: 10px; height: 10px; padding: 0; border: 2px solid var(--ink); border-radius: 50%; background: transparent; cursor: pointer; }
 .carousel-dots button.is-active { background: var(--ink); }
 
+.education-timeline {
+  border-left: 3px solid var(--ink);
+  margin-left: 145px;
+  padding: 12px 0 12px 38px;
+}
+.school-entry {
+  position: relative;
+  display: grid;
+  grid-template-columns: 145px 1fr;
+  min-height: 125px;
+  margin-bottom: 20px;
+}
+.education-timeline.has-reveal .school-entry {
+  opacity: 0;
+  transform: translateY(22px) scale(.98);
+  transition: opacity .55s ease, transform .55s cubic-bezier(.2,.8,.2,1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.education-timeline.has-reveal .school-entry.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+.school-entry > time {
+  position: absolute;
+  left: -180px;
+  width: 125px;
+  text-align: right;
+  font-weight: 800;
+}
+.school-dot {
+  position: absolute;
+  left: -46px;
+  top: 3px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--blue);
+  border: 3px solid var(--cream);
+}
+.school-current .school-dot { background: var(--orange); }
+.school-content {
+  grid-column: 1 / -1;
+  margin-left: 0;
+  padding: 18px 20px;
+  border: 2px solid var(--ink);
+  border-radius: 18px;
+  background: white;
+  transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease;
+}
+.school-content:hover,
+.school-content[open] {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 0 rgba(23,35,60,.12);
+  background: #fffef9;
+}
+.school-content summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  list-style: none;
+}
+.school-content summary::-webkit-details-marker { display: none; }
+.school-content summary::after {
+  content: "+";
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--yellow);
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1;
+}
+.school-content[open] summary::after { content: "-"; }
+.school-content summary:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 5px;
+  border-radius: 4px;
+}
+.school-content h3 {
+  margin: 0;
+  font-size: 25px;
+}
+.school-content[open] summary { margin-bottom: 10px; }
+.school-content summary::after {
+  transition: transform .25s ease, background-color .25s ease;
+}
+.school-content[open] summary::after {
+  transform: rotate(90deg) scale(1.08);
+  background: #ffcb45;
+}
+.school-content ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.school-content[open] ul {
+  animation: classes-reveal .35s ease both;
+}
+@keyframes classes-reveal {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.school-content li {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 12px;
+  padding: 6px 0;
+  border-top: 1px solid #e8e4da;
+}
+.school-content li:first-child { border-top: 0; }
+.school-content li time { font-weight: 800; color: #596174; }
+
 .timeline-list { border-left: 3px solid var(--ink); margin-left: 145px; padding: 12px 0 12px 38px; }
 .timeline-list article { position: relative; display: grid; grid-template-columns: 145px 1fr; min-height: 125px; margin-bottom: 20px; }
 .timeline-list time { position: absolute; left: -180px; width: 125px; text-align: right; font-weight: 800; }
@@ -139,7 +257,13 @@ footer { text-align: center; padding: 28px; background: var(--ink); color: white
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .slide { transition: none; }
+  .slide, .school-content, .school-content summary::after { transition: none; }
+  .school-content[open] ul { animation: none; }
+  .education-timeline.has-reveal .school-entry {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
 
 @media (max-width: 850px) {
@@ -169,6 +293,12 @@ footer { text-align: center; padding: 28px; background: var(--ink); color: white
   .slide-copy { padding: 12px 30px 45px; text-align: center; }
   .slide-copy h3 { font-size: 34px; }
   .carousel-button { top: 35%; }
+  .education-timeline { margin-left: 0; padding-left: 28px; }
+  .school-entry { grid-template-columns: 1fr; }
+  .school-entry > time { position: static; width: auto; text-align: left; margin-bottom: 8px; }
+  .school-dot { left: -36px; top: 5px; }
+  .school-content { margin-top: 0; }
+  .school-content li { grid-template-columns: 1fr; gap: 2px; }
   .timeline-list { margin-left: 0; padding-left: 28px; }
   .timeline-list article { grid-template-columns: 1fr; }
   .timeline-list time { position: static; width: auto; text-align: left; margin-bottom: 8px; }

@@ -47,3 +47,27 @@ nextButton.addEventListener("click", () => {
 
 showSlide(0);
 restartAutoplay();
+
+const educationTimeline = document.querySelector(".education-timeline");
+const schoolEntries = Array.from(educationTimeline.querySelectorAll(".school-entry"));
+
+if (
+  "IntersectionObserver" in window &&
+  !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+) {
+  educationTimeline.classList.add("has-reveal");
+  schoolEntries.forEach((entry, index) => {
+    entry.style.setProperty("--reveal-delay", `${index * 100}ms`);
+  });
+
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  schoolEntries.forEach((entry) => revealObserver.observe(entry));
+}
